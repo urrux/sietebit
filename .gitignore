@@ -1,0 +1,43 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets & local config
+.env
+.env.*
+config.local.php
+*.key
+*.pem
+
+# PHP runtime / deps (if Composer ever shows up)
+vendor/
+composer.phar
+
+# Server-generated
+error_log
+*.log
+*.cache
+tmp/
+cache/
+
+# Backups
+*.bak
+*.backup
+*.orig
+
+# Server-managed / not source
+.well-known/
+cgi-bin/
+.htpasswd
+
+# Tarball from the pull (just in case)
+sietebit-pull.tgz
+
+# Inactive WordPress install at h/ — not used; may be removed server-side later
+h/

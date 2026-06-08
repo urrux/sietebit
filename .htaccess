@@ -1,0 +1,6 @@
+
+RewriteEngine on
+RewriteCond %{HTTP_HOST} ^envios\.saetavinotinto\.com$ [OR]
+RewriteCond %{HTTP_HOST} ^www\.envios\.saetavinotinto\.com$
+RewriteRule ^/?$ "https\:\/\/forms\.gle\/gcVRgk5xBdy2Teiy5" [R=301,L]
+
