@@ -1,5 +1,9 @@
 ---
+# Note: rsync is not installed on this cPanel host. Using tar instead.
+# tar streams the working tree (minus meta files) into the docroot.
+# Like rsync without --delete, this does not propagate file deletions;
+# remove files from the server manually after deleting them from the repo.
 deployment:
   tasks:
     - export DEPLOYPATH=/home/sietebit/public_html/
-    - /usr/bin/rsync -av --exclude='.git/' --exclude='.gitignore' --exclude='.cpanel.yml' --exclude='CLAUDE.md' --exclude='README.md' ./ $DEPLOYPATH
+    - /bin/tar cf - --exclude='./.git' --exclude='./.gitattributes' --exclude='./.gitignore' --exclude='./.cpanel.yml' --exclude='./CLAUDE.md' --exclude='./README.md' . | /bin/tar xf - -C $DEPLOYPATH
