@@ -1,9 +1,18 @@
 ---
 # Note: rsync is not installed on this cPanel host. Using tar instead.
 # tar streams the working tree (minus meta files) into the docroot.
+#
+# IMPORTANT: --no-overwrite-dir is required. Without it, tar applies the
+# permissions of the repo root directory to public_html itself, breaking
+# Apache's access (group 'nobody' loses r+x → 403 Forbidden).
+#
+# The trailing chmod is a defense-in-depth restore of the canonical 750
+# permissions on public_html (drwxr-x---) in case anything else perturbs them.
+#
 # Like rsync without --delete, this does not propagate file deletions;
 # remove files from the server manually after deleting them from the repo.
 deployment:
   tasks:
     - export DEPLOYPATH=/home/sietebit/public_html/
-    - /bin/tar cf - --exclude='./.git' --exclude='./.gitattributes' --exclude='./.gitignore' --exclude='./.cpanel.yml' --exclude='./CLAUDE.md' --exclude='./README.md' . | /bin/tar xf - -C $DEPLOYPATH
+    - /bin/tar cf - --exclude='./.git' --exclude='./.gitattributes' --exclude='./.gitignore' --exclude='./.cpanel.yml' --exclude='./CLAUDE.md' --exclude='./README.md' . | /bin/tar --no-overwrite-dir -xf - -C $DEPLOYPATH
+    - /bin/chmod 750 $DEPLOYPATH
