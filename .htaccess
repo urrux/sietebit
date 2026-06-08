@@ -1,6 +1,65 @@
+# ════════════════════════════════════════════════
+# sietebit.com — Apache configuration
+# ════════════════════════════════════════════════
 
-RewriteEngine on
+RewriteEngine On
+
+# ── Preserved: legacy redirect for envios.saetavinotinto.com ──
+# Only fires if that hostname resolves to this server. No effect on sietebit.com.
 RewriteCond %{HTTP_HOST} ^envios\.saetavinotinto\.com$ [OR]
 RewriteCond %{HTTP_HOST} ^www\.envios\.saetavinotinto\.com$
-RewriteRule ^/?$ "https\:\/\/forms\.gle\/gcVRgk5xBdy2Teiy5" [R=301,L]
+RewriteRule ^/?$ "https://forms.gle/gcVRgk5xBdy2Teiy5" [R=301,L]
 
+# ── Force HTTPS ──
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# ── Force www (canonical host) ──
+RewriteCond %{HTTP_HOST} ^sietebit\.com$ [NC]
+RewriteRule ^(.*)$ https://www.sietebit.com/$1 [R=301,L]
+
+# ════════════════════════════════════════════════
+# Security headers
+# ════════════════════════════════════════════════
+<IfModule mod_headers.c>
+    # Prevent MIME-sniffing
+    Header set X-Content-Type-Options "nosniff"
+    # Prevent clickjacking (allow same-origin frames)
+    Header set X-Frame-Options "SAMEORIGIN"
+    # Limit referrer leakage on cross-origin requests
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    # HSTS — force HTTPS for 1 year (only over HTTPS connections)
+    Header set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+    # Lock down sensor APIs by default
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+</IfModule>
+
+# ════════════════════════════════════════════════
+# Browser caching for static assets
+# ════════════════════════════════════════════════
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault                              "access plus 1 hour"
+    ExpiresByType text/html                     "access plus 1 hour"
+    ExpiresByType text/css                      "access plus 1 week"
+    ExpiresByType application/javascript        "access plus 1 week"
+    ExpiresByType image/jpeg                    "access plus 1 month"
+    ExpiresByType image/png                     "access plus 1 month"
+    ExpiresByType image/gif                     "access plus 1 month"
+    ExpiresByType image/webp                    "access plus 1 month"
+    ExpiresByType image/svg+xml                 "access plus 1 month"
+    ExpiresByType image/x-icon                  "access plus 1 year"
+    ExpiresByType application/font-woff2        "access plus 1 year"
+    ExpiresByType application/xml               "access plus 1 day"
+</IfModule>
+
+# ════════════════════════════════════════════════
+# Compression
+# ════════════════════════════════════════════════
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json text/xml application/xml image/svg+xml
+</IfModule>
+
+# Note: Content-Security-Policy intentionally not set. Adding a strict CSP
+# would require enumerating allowed sources for Google Analytics, Google Fonts,
+# and FormSubmit; happy to add it when ready.

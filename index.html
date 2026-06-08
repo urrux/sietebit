@@ -18,14 +18,17 @@
     <meta name="keywords" content="IT solutions, cloud hosting, AI agents, automation, web development, managed services, SieteBit, infrastructure, DevOps, cybersecurity">
     <meta name="author" content="SieteBit">
     <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0A0A0A">
     <link rel="canonical" href="https://www.sietebit.com/">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/logo.png">
 
     <!-- Open Graph -->
     <meta property="og:title" content="SieteBit — IT Solutions & Cloud Services">
     <meta property="og:description" content="Modern IT solutions: cloud hosting, AI agents, automation, web development, and managed infrastructure.">
     <meta property="og:url" content="https://www.sietebit.com/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.sietebit.com/Logo.png">
+    <meta property="og:image" content="https://www.sietebit.com/images/logo.png">
     <meta property="og:site_name" content="SieteBit">
 
     <!-- Twitter Card -->
@@ -40,14 +43,13 @@
         "@type": "Organization",
         "name": "SieteBit",
         "url": "https://www.sietebit.com",
-        "logo": "https://www.sietebit.com/Logo.png",
+        "logo": "https://www.sietebit.com/images/logo.png",
         "description": "SieteBit delivers modern IT solutions: cloud hosting, AI agents, automation, web development, and managed infrastructure.",
         "contactPoint": {
             "@type": "ContactPoint",
             "email": "info@sietebit.com",
             "contactType": "customer service"
-        },
-        "sameAs": []
+        }
     }
     </script>
 
@@ -190,7 +192,8 @@
 
         /* ───── HERO ───── */
         .hero {
-            min-height: 100vh;
+            min-height: 100vh;        /* fallback for older browsers */
+            min-height: 100svh;
             display: flex;
             align-items: center;
             position: relative;
@@ -875,7 +878,7 @@
     <nav id="navbar" role="navigation" aria-label="Main navigation">
         <div class="container">
             <a href="#" class="nav-logo" aria-label="SieteBit Home">
-                <img src="data:image/jpeg;base64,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" alt="SieteBit Logo" width="36" height="36">
+                <img src="images/logo.png" alt="SieteBit Logo" width="36" height="36">
                 <span>Siete<span class="bit">Bit</span></span>
             </a>
             <ul class="nav-links">
@@ -884,7 +887,7 @@
                 <li><a href="#process">Process</a></li>
                 <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
             </ul>
-            <button class="nav-toggle" aria-label="Open menu" onclick="toggleMenu()">&#9776;</button>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">&#9776;</button>
         </div>
     </nav>
 
@@ -925,7 +928,7 @@
 
             <div class="services-grid">
                 <article class="service-card reveal">
-                    <div class="service-icon">&#9729;&#65039;</div>
+                    <div class="service-icon" aria-hidden="true">&#9729;&#65039;</div>
                     <h3>Cloud &amp; Hosting</h3>
                     <p>High-performance SSD hosting, managed cloud infrastructure, and multi-region deployment. We keep your applications fast, secure, and always online.</p>
                     <div class="service-tags">
@@ -938,7 +941,7 @@
                 </article>
 
                 <article class="service-card reveal">
-                    <div class="service-icon">&#129302;</div>
+                    <div class="service-icon" aria-hidden="true">&#129302;</div>
                     <h3>AI Agents &amp; Chatbots</h3>
                     <p>Custom AI agents that handle customer support, data processing, and decision-making. We integrate large language models into your existing workflows seamlessly.</p>
                     <div class="service-tags">
@@ -950,7 +953,7 @@
                 </article>
 
                 <article class="service-card reveal">
-                    <div class="service-icon">&#9881;&#65039;</div>
+                    <div class="service-icon" aria-hidden="true">&#9881;&#65039;</div>
                     <h3>Automation &amp; Integration</h3>
                     <p>Streamline repetitive tasks and connect your tools. From CRM pipelines to invoice processing, we build automations that save hours every week.</p>
                     <div class="service-tags">
@@ -962,7 +965,7 @@
                 </article>
 
                 <article class="service-card reveal">
-                    <div class="service-icon">&#128187;</div>
+                    <div class="service-icon" aria-hidden="true">&#128187;</div>
                     <h3>Web Development</h3>
                     <p>Responsive websites, web applications, and e-commerce platforms. Clean code, modern frameworks, and designs that convert visitors into customers.</p>
                     <div class="service-tags">
@@ -974,7 +977,7 @@
                 </article>
 
                 <article class="service-card reveal">
-                    <div class="service-icon">&#128274;</div>
+                    <div class="service-icon" aria-hidden="true">&#128274;</div>
                     <h3>Cybersecurity</h3>
                     <p>Protect your business with SSL management, firewall configuration, vulnerability scanning, and security audits. Stay ahead of threats before they happen.</p>
                     <div class="service-tags">
@@ -986,7 +989,7 @@
                 </article>
 
                 <article class="service-card reveal">
-                    <div class="service-icon">&#128202;</div>
+                    <div class="service-icon" aria-hidden="true">&#128202;</div>
                     <h3>IT Consulting &amp; Support</h3>
                     <p>Strategic technology advice, system migrations, domain management, and ongoing support. We act as your outsourced IT department — always a message away.</p>
                     <div class="service-tags">
@@ -1030,28 +1033,28 @@
 
                 <div class="why-features reveal">
                     <div class="why-feature">
-                        <div class="why-feature-icon">&#9889;</div>
+                        <div class="why-feature-icon" aria-hidden="true">&#9889;</div>
                         <div>
                             <h4>Fast &amp; Transparent</h4>
                             <p>No jargon, no hidden fees. We explain what we're doing, why, and how much it costs — upfront.</p>
                         </div>
                     </div>
                     <div class="why-feature">
-                        <div class="why-feature-icon">&#128736;&#65039;</div>
+                        <div class="why-feature-icon" aria-hidden="true">&#128736;&#65039;</div>
                         <div>
                             <h4>Full-Stack Capability</h4>
                             <p>From DNS records to machine learning models, we handle every layer of your technology stack under one roof.</p>
                         </div>
                     </div>
                     <div class="why-feature">
-                        <div class="why-feature-icon">&#127757;</div>
+                        <div class="why-feature-icon" aria-hidden="true">&#127757;</div>
                         <div>
                             <h4>Multi-Region Infrastructure</h4>
                             <p>Servers in North America, South America, and beyond — putting your apps closer to your users for maximum speed.</p>
                         </div>
                     </div>
                     <div class="why-feature">
-                        <div class="why-feature-icon">&#129309;</div>
+                        <div class="why-feature-icon" aria-hidden="true">&#129309;</div>
                         <div>
                             <h4>Partner, Not Vendor</h4>
                             <p>We build long-term relationships. Your growth is our growth — we're invested in your success from day one.</p>
@@ -1110,19 +1113,14 @@
                     <p>Whether you need a quick fix or a full digital transformation, we're here to help. Reach out and let's figure out the best path forward — together.</p>
 
                     <div class="contact-detail">
-                        <div class="contact-detail-icon">&#9993;</div>
+                        <div class="contact-detail-icon" aria-hidden="true">&#9993;</div>
                         <span>info@sietebit.com</span>
-                    </div>
-                    <div class="contact-detail">
-                        <div></div>
-                        <span></span>
                     </div>
                 </div>
 
                 <div class="contact-form reveal" id="contactFormWrapper">
                     <form id="contactForm" action="https://formsubmit.co/info@sietebit.com" method="POST">
                         <!-- FormSubmit config -->
-                        <input type="hidden" name="_cc" value="jurrutia@sietebit.com">
                         <input type="hidden" name="_subject" value="New inquiry from sietebit.com">
                         <input type="hidden" name="_captcha" value="true">
                         <input type="hidden" name="_template" value="box">
@@ -1175,7 +1173,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <a href="#" class="nav-logo">
-                        <img src="data:image/jpeg;base64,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" alt="SieteBit" width="36" height="36">
+                        <img src="images/logo.png" alt="SieteBit" width="36" height="36">
                         <span>Siete<span class="bit">Bit</span></span>
                     </a>
                     <p>Your full-service technology partner. We build, host, secure, and automate — so you can focus on what matters most.</p>
@@ -1227,7 +1225,11 @@
 
         // Mobile menu
         function toggleMenu() {
-            document.getElementById('mobileMenu').classList.toggle('active');
+            const menu = document.getElementById('mobileMenu');
+            const toggle = document.querySelector('.nav-toggle');
+            menu.classList.toggle('active');
+            const isOpen = menu.classList.contains('active');
+            if (toggle) toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
 
         // Scroll reveal
